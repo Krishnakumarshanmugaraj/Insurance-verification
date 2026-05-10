@@ -1,0 +1,169 @@
+/* ===================== GENERAL ===================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* ===================== HERO ===================== */
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a4db5 50%, #6f42c1 100%);
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+}
+
+/* ===================== CARDS ===================== */
+.card {
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover, .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+}
+
+/* ===================== STEP PROGRESS ===================== */
+.step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0 auto;
+}
+
+.step-line {
+    height: 2px;
+    background-color: #dee2e6;
+    margin-top: -18px;
+}
+
+.step-line-active {
+    height: 2px;
+    background-color: #0d6efd;
+    margin-top: -18px;
+}
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+    padding: 0.75rem 1rem;
+}
+
+/* ===================== TABLES ===================== */
+.table th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table-danger-light {
+    background-color: rgba(220, 53, 69, 0.05) !important;
+}
+
+/* ===================== BADGES ===================== */
+.badge {
+    font-size: 0.75rem;
+    padding: 0.4em 0.7em;
+}
+
+/* ===================== FORMS ===================== */
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    min-width: 42px;
+    justify-content: center;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0d6efd, #0a4db5);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0a58ca, #084298);
+    transform: translateY(-1px);
+}
+
+/* ===================== OTP INPUT ===================== */
+input[name="otp"] {
+    letter-spacing: 8px;
+    font-family: monospace;
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0d6efd;
+    border-radius: 3px;
+}
+
+/* ===================== CARD HEADERS ===================== */
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    border-bottom: none;
+    padding: 0.875rem 1.25rem;
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+    margin-top: auto;
+}
+
+/* ===================== VERIFICATION ITEMS ===================== */
+.verification-item {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    transition: background 0.2s;
+}
+
+.verification-item:hover {
+    background-color: #e9ecef;
+}
+
+/* ===================== ALERT ===================== */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 576px) {
+    .hero-section {
+        min-height: 250px;
+        text-align: center;
+    }
+    
+    .step-circle {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+    
+    .display-4 {
+        font-size: 1.8rem;
+    }
+}

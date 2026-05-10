@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% block title %}Claim Status - InsureGuard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold text-primary mb-0">
+                    <i class="fas fa-search me-2"></i>Claim Status Details
+                </h4>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Status Banner -->
+            {% if claim.status == 'Approved' %}
+            <div class="alert alert-success d-flex align-items-center mb-4">
+                <i class="fas fa-check-circle fa-2x me-3"></i>
+                <div>
+                    <h5 class="mb-0">Claim Approved!</h5>
+                    <small>Your claim has been approved. Amount will be processed shortly.</small>
+                </div>
+            </div>
+            {% elif claim.status == 'Rejected' %}
+            <div class="alert alert-danger d-flex align-items-center mb-4">
+                <i class="fas fa-times-circle fa-2x me-3"></i>
+                <div>
+                    <h5 class="mb-0">Claim Rejected</h5>
+                    <small>{% if claim.admin_remarks %}Reason: {{ claim.admin_remarks }}{% endif %}</small>
+                </div>
+            </div>
+            {% elif claim.status == 'Under Review' %}
+            <div class="alert alert-info d-flex align-items-center mb-4">
+                <i class="fas fa-spinner fa-spin fa-2x me-3"></i>
+                <div>
+                    <h5 class="mb-0">Under Admin Review</h5>
+                    <small>Your claim is being reviewed by our team.</small>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-warning d-flex align-items-center mb-4">
+                <i class="fas fa-clock fa-2x me-3"></i>
+                <div>
+                    <h5 class="mb-0">Processing</h5>
+                    <small>Claim is being processed.</small>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="row g-4">
+                <!-- Claim Details -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h6 class="mb-0"><i class="fas fa-file me-2"></i>Claim Information</h6>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-borderless table-sm mb-0">
+                                <tr>
+                                    <td class="text-muted fw-semibold">Claim ID</td>
+                                    <td><small><code>{{ claim.claim_id }}</code></small></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted fw-semibold">Type</td>
+                                    <td><span class="badge bg-secondary">{{ claim.claim_type }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted fw-semibold">Amount</td>
+                                    <td class="fw-bold text-success">₹{{ "{:,.0f}".format(claim.claim_amount) }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted fw-semibold">Diagnosis</td>
+                                    <td>{{ claim.diagnosis }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted fw-semibold">Treatment Date</td>
+                                    <td>{{ claim.treatment_date }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted fw-semibold">Submitted</td>
+                                    <td><small>{{ claim.submitted_at[:16] }}</small></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Status -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0"><i class="fas fa-tasks me-2"></i>Verification Status</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="verification-item d-flex align-items-center mb-3">
+                                {% if claim.otp_verified %}
+                                <i class="fas fa-check-circle text-success fa-lg me-3"></i>
+                                {% else %}
+                                <i class="fas fa-times-circle text-danger fa-lg me-3"></i>
+                                {% endif %}
+                                <div>
+                                    <strong>OTP Verification</strong>
+                                    <br><small class="text-muted">Identity confirmation</small>
+                                </div>
+                                <span class="ms-auto badge {% if claim.otp_verified %}bg-success{% else %}bg-danger{% endif %}">
+                                    {% if claim.otp_verified %}Verified{% else %}Failed{% endif %}
+                                </span>
+                            </div>
+
+                            <div class="verification-item d-flex align-items-center mb-3">
+                                {% if claim.doctor_verified %}
+                                <i class="fas fa-check-circle text-success fa-lg me-3"></i>
+                                {% else %}
+                                <i class="fas fa-times-circle text-danger fa-lg me-3"></i>
+                                {% endif %}
+                                <div>
+                                    <strong>Doctor Credentials</strong>
+                                    <br><small class="text-muted">
+                                        {% if doctor %}{{ doctor.name }}{% endif %}
+                                    </small>
+                                </div>
+                                <span class="ms-auto badge {% if claim.doctor_verified %}bg-success{% else %}bg-danger{% endif %}">
+                                    {% if claim.doctor_verified %}Verified{% else %}Failed{% endif %}
+                                </span>
+                            </div>
+
+                            <div class="verification-item d-flex align-items-center mb-3">
+                                {% if claim.hospital_verified %}
+                                <i class="fas fa-check-circle text-success fa-lg me-3"></i>
+                                {% else %}
+                                <i class="fas fa-times-circle text-danger fa-lg me-3"></i>
+                                {% endif %}
+                                <div>
+                                    <strong>Hospital Registration</strong>
+                                    <br><small class="text-muted">
+                                        {% if hospital %}{{ hospital.name }}{% endif %}
+                                    </small>
+                                </div>
+                                <span class="ms-auto badge {% if claim.hospital_verified %}bg-success{% else %}bg-danger{% endif %}">
+                                    {% if claim.hospital_verified %}Verified{% else %}Failed{% endif %}
+                                </span>
+                            </div>
+
+                            <div class="verification-item d-flex align-items-center">
+                                {% if claim.relative_verified %}
+                                <i class="fas fa-check-circle text-success fa-lg me-3"></i>
+                                {% elif claim.claim_type not in ['Surgery', 'Death'] %}
+                                <i class="fas fa-minus-circle text-secondary fa-lg me-3"></i>
+                                {% else %}
+                                <i class="fas fa-times-circle text-danger fa-lg me-3"></i>
+                                {% endif %}
+                                <div>
+                                    <strong>Relative Confirmation</strong>
+                                    <br><small class="text-muted">For Surgery/Death claims</small>
+                                </div>
+                                <span class="ms-auto badge 
+                                    {% if claim.claim_type not in ['Surgery', 'Death'] %}bg-secondary
+                                    {% elif claim.relative_verified %}bg-success
+                                    {% else %}bg-danger{% endif %}">
+                                    {% if claim.claim_type not in ['Surgery', 'Death'] %}N/A
+                                    {% elif claim.relative_verified %}Verified
+                                    {% else %}Pending{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fraud Analysis -->
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-dark text-white">
+                            <h6 class="mb-0"><i class="fas fa-brain me-2"></i>Fraud Analysis Results</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-4 text-center mb-3 mb-md-0">
+                                    <h6 class="text-muted">Rule-Based Fraud Score</h6>
+                                    <div class="position-relative d-inline-block">
+                                        <svg width="120" height="120" viewBox="0 0 120 120">
+                                            <circle cx="60" cy="60" r="50" fill="none" stroke="#e9ecef" stroke-width="10"/>
+                                            <circle cx="60" cy="60" r="50" fill="none"
+                                                stroke="{% if claim.fraud_score >= threshold %}#dc3545{% elif claim.fraud_score >= 20 %}#ffc107{% else %}#198754{% endif %}"
+                                                stroke-width="10"
+                                                stroke-dasharray="{{ (claim.fraud_score / 100) * 314 }} 314"
+                                                stroke-dashoffset="78.5"
+                                                transform="rotate(-90 60 60)"/>
+                                            <text x="60" y="65" text-anchor="middle" font-size="20" font-weight="bold"
+                                                fill="{% if claim.fraud_score >= threshold %}#dc3545{% elif claim.fraud_score >= 20 %}#ffc107{% else %}#198754{% endif %}">
+                                                {{ claim.fraud_score|int }}%
+                                            </text>
+                                        </svg>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge {% if claim.fraud_score >= threshold %}bg-danger{% elif claim.fraud_score >= 20 %}bg-warning text-dark{% else %}bg-success{% endif %} fs-6">
+                                            {% if claim.fraud_score >= threshold %}HIGH RISK{% elif claim.fraud_score >= 20 %}MEDIUM RISK{% else %}LOW RISK{% endif %}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 text-center mb-3 mb-md-0">
+                                    <h6 class="text-muted">ML Fraud Probability</h6>
+                                    <div class="display-5 fw-bold
+                                        {% if claim.ml_fraud_probability >= 50 %}text-danger
+                                        {% elif claim.ml_fraud_probability >= 30 %}text-warning
+                                        {% else %}text-success{% endif %}">
+                                        {{ claim.ml_fraud_probability }}%
+                                    </div>
+                                    <small class="text-muted">Logistic Regression Model</small>
+                                    <br>
+                                    <span class="badge {% if claim.ml_fraud_probability >= 50 %}bg-danger{% elif claim.ml_fraud_probability >= 30 %}bg-warning text-dark{% else %}bg-success{% endif %} mt-1">
+                                        {% if claim.ml_fraud_probability >= 50 %}Likely Fraud{% elif claim.ml_fraud_probability >= 30 %}Suspicious{% else %}Likely Genuine{% endif %}
+                                    </span>
+                                </div>
+
+                                <div class="col-md-4 text-center">
+                                    <h6 class="text-muted">Final Classification</h6>
+                                    {% if claim.is_fraud %}
+                                    <div class="text-danger">
+                                        <i class="fas fa-exclamation-triangle fa-3x mb-2"></i>
+                                        <h5 class="fw-bold">FRAUDULENT</h5>
+                                        <small>Threshold: {{ threshold }}%</small>
+                                    </div>
+                                    {% else %}
+                                    <div class="text-success">
+                                        <i class="fas fa-check-circle fa-3x mb-2"></i>
+                                        <h5 class="fw-bold">GENUINE</h5>
+                                        <small>Threshold: {{ threshold }}%</small>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Score breakdown -->
+                            <div class="mt-3 p-3 bg-light rounded">
+                                <small class="text-muted">
+                                    <strong>Score Breakdown: </strong>
+                                    OTP (30pts) + Doctor (25pts) + Hospital (20pts) + Relative for Surgery/Death (15pts) + High Amount (10pts)
+                                    | Threshold: <strong>{{ threshold }}%</strong>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

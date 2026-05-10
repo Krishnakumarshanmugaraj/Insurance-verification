@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}InsureGuard - Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-shield-alt me-3"></i>Smart Fraud Detection
+                </h1>
+                <p class="lead mb-4">
+                    Protecting your health insurance claims with multi-level verification,
+                    rule-based scoring, and AI-powered fraud detection.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg fw-bold">
+                        <i class="fas fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center mt-4 mt-lg-0">
+                <i class="fas fa-shield-virus" style="font-size: 120px; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="container my-5">
+    <h2 class="text-center fw-bold mb-4 text-primary">Multi-Level Verification Process</h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card feature-card h-100 text-center shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-3"
+                         style="width:60px;height:60px;line-height:60px;font-size:24px;">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h5 class="fw-bold">Level 1</h5>
+                    <h6 class="text-primary">OTP Verification</h6>
+                    <p class="text-muted small">Identity confirmed via OTP sent to registered mobile number.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card h-100 text-center shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="feature-icon bg-success text-white rounded-circle mx-auto mb-3"
+                         style="width:60px;height:60px;line-height:60px;font-size:24px;">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h5 class="fw-bold">Level 2</h5>
+                    <h6 class="text-success">Doctor & Hospital</h6>
+                    <p class="text-muted small">Credentials of doctor and hospital are validated against registry.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card h-100 text-center shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="feature-icon bg-warning text-white rounded-circle mx-auto mb-3"
+                         style="width:60px;height:60px;line-height:60px;font-size:24px;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5 class="fw-bold">Level 3</h5>
+                    <h6 class="text-warning">Relative Confirmation</h6>
+                    <p class="text-muted small">For Surgery/Death claims, relative OTP confirmation required.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card h-100 text-center shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="feature-icon bg-danger text-white rounded-circle mx-auto mb-3"
+                         style="width:60px;height:60px;line-height:60px;font-size:24px;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h5 class="fw-bold">Level 4</h5>
+                    <h6 class="text-danger">AI Fraud Analysis</h6>
+                    <p class="text-muted small">ML model predicts fraud probability using verification data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats -->
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <h2 class="display-5 fw-bold text-primary">10+</h2>
+                <p class="text-muted">Verified Doctors</p>
+            </div>
+            <div class="col-md-4">
+                <h2 class="display-5 fw-bold text-success">8+</h2>
+                <p class="text-muted">Empanelled Hospitals</p>
+            </div>
+            <div class="col-md-4">
+                <h2 class="display-5 fw-bold text-danger">4-Level</h2>
+                <p class="text-muted">Fraud Verification</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Demo Credentials -->
+<div class="container my-5">
+    <div class="card border-0 shadow-sm bg-light">
+        <div class="card-body p-4">
+            <h5 class="fw-bold text-center mb-3"><i class="fas fa-info-circle text-info me-2"></i>Demo Credentials</h5>
+            <div class="row text-center">
+                <div class="col-md-6">
+                    <h6 class="text-primary">User Login</h6>
+                    <p class="mb-1">Email: <code>amit@gmail.com</code></p>
+                    <p>Password: <code>password123</code></p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-danger">Admin Login</h6>
+                    <p class="mb-1">Username: <code>admin</code></p>
+                    <p>Password: <code>admin123</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

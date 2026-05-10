@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Login - InsureGuard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-5">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3 text-center">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="fas fa-sign-in-alt me-2"></i>Policyholder Login
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('login') }}">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope text-primary"></i></span>
+                                <input type="email" name="email" class="form-control form-control-lg"
+                                       placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock text-primary"></i></span>
+                                <input type="password" name="password" class="form-control form-control-lg"
+                                       placeholder="Enter password" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </form>
+                    <hr>
+                    <div class="text-center">
+                        <p class="text-muted">New user? 
+                            <a href="{{ url_for('register') }}" class="text-primary fw-bold">Register here</a>
+                        </p>
+                        <a href="{{ url_for('admin_login') }}" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-lock me-1"></i>Admin Login
+                        </a>
+                    </div>
+                    
+                    <!-- Demo hint -->
+                    <div class="alert alert-light border mt-3 py-2">
+                        <small class="text-muted">
+                            <strong>Demo:</strong> amit@gmail.com / password123
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

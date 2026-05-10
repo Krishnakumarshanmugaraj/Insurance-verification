@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - InsureGuard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Welcome Header -->
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h3 class="fw-bold text-primary mb-0">
+                <i class="fas fa-home me-2"></i>Welcome, {{ user.full_name }}!
+            </h3>
+            <p class="text-muted mb-0">Policy Number: <strong>{{ user.policy_number }}</strong></p>
+        </div>
+        <div class="col-auto">
+            <a href="{{ url_for('submit_claim') }}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Submit New Claim
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm text-center h-100 stat-card">
+                <div class="card-body py-3">
+                    <i class="fas fa-file-medical fa-2x text-primary mb-2"></i>
+                    <h3 class="fw-bold text-primary">{{ stats.total }}</h3>
+                    <p class="text-muted mb-0 small">Total Claims</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm text-center h-100 stat-card">
+                <div class="card-body py-3">
+                    <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                    <h3 class="fw-bold text-warning">{{ stats.pending }}</h3>
+                    <p class="text-muted mb-0 small">Pending</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm text-center h-100 stat-card">
+                <div class="card-body py-3">
+                    <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                    <h3 class="fw-bold text-success">{{ stats.approved }}</h3>
+                    <p class="text-muted mb-0 small">Approved</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm text-center h-100 stat-card">
+                <div class="card-body py-3">
+                    <i class="fas fa-times-circle fa-2x text-danger mb-2"></i>
+                    <h3 class="fw-bold text-danger">{{ stats.rejected }}</h3>
+                    <p class="text-muted mb-0 small">Rejected</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Claims Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 border-0">
+            <h5 class="fw-bold mb-0">
+                <i class="fas fa-list me-2 text-primary"></i>My Claims
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            {% if claims %}
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Diagnosis</th>
+                            <th>Fraud Score</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for claim in claims %}
+                        <tr>
+                            <td><small class="text-muted">{{ claim.claim_id }}</small></td>
+                            <td>
+                                <span class="badge bg-secondary">{{ claim.claim_type }}</span>
+                            </td>
+                            <td class="fw-bold">₹{{ "{:,.0f}".format(claim.claim_amount) }}</td>
+                            <td>{{ claim.diagnosis[:20] }}{% if claim.diagnosis|length > 20 %}...{% endif %}</td>
+                            <td>
+                                {% if claim.fraud_score > 0 %}
+                                    <span class="badge {% if claim.fraud_score >= 40 %}bg-danger{% elif claim.fraud_score >= 20 %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                                        {{ claim.fraud_score|int }}%
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-light text-muted">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if claim.status == 'Approved' %}
+                                    <span class="badge bg-success"><i class="fas fa-check me-1"></i>Approved</span>
+                                {% elif claim.status == 'Rejected' %}
+                                    <span class="badge bg-danger"><i class="fas fa-times me-1"></i>Rejected</span>
+                                {% elif claim.status == 'Under Review' %}
+                                    <span class="badge bg-info"><i class="fas fa-search me-1"></i>Under Review</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>{{ claim.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td><small>{{ claim.submitted_at[:10] }}</small></td>
+                            <td>
+                                <a href="{{ url_for('claim_status', claim_id=claim.claim_id) }}" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-file-medical fa-4x text-muted mb-3"></i>
+                <h5 class="text-muted">No claims submitted yet</h5>
+                <a href="{{ url_for('submit_claim') }}" class="btn btn-primary mt-2">
+                    <i class="fas fa-plus me-2"></i>Submit First Claim
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

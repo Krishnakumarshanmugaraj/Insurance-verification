@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block title %}Register - InsureGuard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 my-4">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="fas fa-user-plus me-2"></i>Register as Policyholder
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('register') }}">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Full Name *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user text-primary"></i></span>
+                                    <input type="text" name="full_name" class="form-control" 
+                                           placeholder="Enter full name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email Address *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope text-primary"></i></span>
+                                    <input type="email" name="email" class="form-control" 
+                                           placeholder="Enter email" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Phone Number *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone text-primary"></i></span>
+                                    <input type="tel" name="phone" class="form-control" 
+                                           placeholder="10-digit phone" pattern="[0-9]{10}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Date of Birth *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-calendar text-primary"></i></span>
+                                    <input type="date" name="date_of_birth" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Password *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock text-primary"></i></span>
+                                    <input type="password" name="password" class="form-control" 
+                                           placeholder="Min 6 characters" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Confirm Password *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock text-primary"></i></span>
+                                    <input type="password" name="confirm_password" class="form-control" 
+                                           placeholder="Repeat password" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Address *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-map-marker-alt text-primary"></i></span>
+                                    <textarea name="address" class="form-control" rows="2" 
+                                              placeholder="Full address" required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="alert alert-info py-2">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Relative Information</strong> - Required for Surgery/Death claim verification
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Relative Name *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user-friends text-warning"></i></span>
+                                    <input type="text" name="relative_name" class="form-control" 
+                                           placeholder="Relative full name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Relative Phone *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone-alt text-warning"></i></span>
+                                    <input type="tel" name="relative_phone" class="form-control" 
+                                           placeholder="Relative phone number" pattern="[0-9]{10}" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                                    <i class="fas fa-user-check me-2"></i>Create Account
+                                </button>
+                            </div>
+                            <div class="col-12 text-center">
+                                <p class="text-muted">Already have an account? 
+                                    <a href="{{ url_for('login') }}" class="text-primary fw-bold">Login here</a>
+                                </p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

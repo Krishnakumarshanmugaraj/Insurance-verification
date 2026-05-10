@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block title %}Submit Claim - InsureGuard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <!-- Progress -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="step-item active text-center">
+                            <div class="step-circle bg-primary text-white">1</div>
+                            <small class="fw-bold text-primary d-block mt-1">Claim Details</small>
+                        </div>
+                        <div class="step-line flex-grow-1 mx-2"></div>
+                        <div class="step-item text-center">
+                            <div class="step-circle bg-light text-muted border">2</div>
+                            <small class="text-muted d-block mt-1">OTP Verify</small>
+                        </div>
+                        <div class="step-line flex-grow-1 mx-2"></div>
+                        <div class="step-item text-center">
+                            <div class="step-circle bg-light text-muted border">3</div>
+                            <small class="text-muted d-block mt-1">Credentials</small>
+                        </div>
+                        <div class="step-line flex-grow-1 mx-2"></div>
+                        <div class="step-item text-center">
+                            <div class="step-circle bg-light text-muted border">4</div>
+                            <small class="text-muted d-block mt-1">Complete</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="fas fa-file-medical me-2"></i>Submit Insurance Claim
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('submit_claim') }}" enctype="multipart/form-data">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Claim Type *</label>
+                                <select name="claim_type" class="form-select" id="claimType" required onchange="checkRelative()">
+                                    <option value="">Select claim type</option>
+                                    <option value="General">General / Medical</option>
+                                    <option value="Surgery">Surgery</option>
+                                    <option value="Accident">Accident</option>
+                                    <option value="Maternity">Maternity</option>
+                                    <option value="Death">Death Claim</option>
+                                    <option value="Dental">Dental</option>
+                                    <option value="Optical">Optical</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Claim Amount (₹) *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" name="claim_amount" class="form-control"
+                                           placeholder="Enter amount" min="100" max="1000000" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Diagnosis *</label>
+                                <input type="text" name="diagnosis" class="form-control"
+                                       placeholder="e.g., Cardiac Arrest, Fracture" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Treatment Date *</label>
+                                <input type="date" name="treatment_date" class="form-control" 
+                                id="treatmentDate" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Select Doctor *</label>
+                                <select name="doctor_id" class="form-select" id="doctorSelect" 
+                                        required onchange="autoSelectHospital()">
+                                    <option value="">-- Select Doctor --</option>
+                                    {% for doctor in doctors %}
+                                    <option value="{{ doctor.doctor_id }}" 
+                                            data-hospital="{{ doctor.hospital_id }}">
+                                        {{ doctor.name }} - {{ doctor.specialization }} ({{ doctor.doctor_id }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Select Hospital *</label>
+                                <select name="hospital_id" class="form-select" id="hospitalSelect" required>
+                                    <option value="">-- Select Hospital --</option>
+                                    {% for hospital in hospitals %}
+                                    <option value="{{ hospital.hospital_id }}">
+                                        {{ hospital.name }} - {{ hospital.city }} ({{ hospital.hospital_id }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Description</label>
+                                <textarea name="description" class="form-control" rows="3"
+                                          placeholder="Brief description of the medical condition..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Upload Medical Document</label>
+                                <input type="file" name="document" class="form-control"
+                                       accept=".pdf,.png,.jpg,.jpeg">
+                                <small class="text-muted">Accepted: PDF, PNG, JPG (Max 16MB)</small>
+                            </div>
+
+                            <!-- Relative Verification Alert -->
+                            <div class="col-12" id="relativeAlert" style="display:none;">
+                                <div class="alert alert-warning mb-0">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Note:</strong> This claim type requires <strong>relative confirmation</strong> 
+                                    via OTP. Ensure your relative's phone number is registered.
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Claim & Proceed to Verification
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function autoSelectHospital() {
+        const doctorSelect = document.getElementById('doctorSelect');
+        const selectedOption = doctorSelect.options[doctorSelect.selectedIndex];
+        const hospitalId = selectedOption.getAttribute('data-hospital');
+
+        if (hospitalId) {
+            const hospitalSelect = document.getElementById('hospitalSelect');
+            for (let option of hospitalSelect.options) {
+                if (option.value === hospitalId) {
+                    option.selected = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    function checkRelative() {
+        const claimType = document.getElementById('claimType').value;
+        const alert = document.getElementById('relativeAlert');
+        if (claimType === 'Surgery' || claimType === 'Death') {
+            alert.style.display = 'block';
+        } else {
+            alert.style.display = 'none';
+        }
+    }
+
+    // Set max date to today
+    document.querySelector('input[name="treatment_date"]').max = new Date().toISOString().split('T')[0];
+</script>
+{% endblock %}
